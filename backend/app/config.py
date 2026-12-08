@@ -44,6 +44,7 @@ class Settings(BaseSettings):
     CORS_ORIGINS: List[str] = [
         "http://localhost:3000",
         "http://127.0.0.1:3000",
+        "https://gen-ai-chatbot-bice.vercel.app",
     ]
 
     @field_validator("CORS_ORIGINS", mode="before")
@@ -57,12 +58,12 @@ class Settings(BaseSettings):
                 try:
                     parsed = json.loads(v)
                     if isinstance(parsed, list):
-                        return [str(origin).strip() for origin in parsed if str(origin).strip()]
+                        return [str(origin).strip().rstrip("/") for origin in parsed if str(origin).strip()]
                 except Exception:
                     pass
-            return [origin.strip() for origin in v.split(",") if origin.strip()]
+            return [origin.strip().rstrip("/") for origin in v.split(",") if origin.strip()]
         elif isinstance(v, list):
-            return [str(origin).strip() for origin in v if str(origin).strip()]
+            return [str(origin).strip().rstrip("/") for origin in v if str(origin).strip()]
         return v
 
     # JWT Authentication

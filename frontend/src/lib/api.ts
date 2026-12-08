@@ -99,7 +99,10 @@ export function setUnauthorizedHandler(handler: UnauthorizedHandler | null): voi
  * otherwise defaults to the local FastAPI development port (http://127.0.0.1:8000).
  */
 const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
+  process.env.NEXT_PUBLIC_API_URL ||
+  (process.env.NODE_ENV === "production"
+    ? "https://genai-chatbot-zsrf.onrender.com"
+    : "http://127.0.0.1:8000");
 
 const parsedTimeout = Number(process.env.NEXT_PUBLIC_API_TIMEOUT_MS);
 const DEFAULT_API_TIMEOUT_MS =
