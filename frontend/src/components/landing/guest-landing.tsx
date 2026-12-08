@@ -15,7 +15,6 @@ import {
   Paperclip,
   PenLine,
   RotateCcw,
-  Sparkles,
 } from "lucide-react";
 import { Message, ApiChatMessage } from "@/types/chat";
 import { sendGuestChatMessage } from "@/lib/api";
@@ -224,7 +223,7 @@ export function GuestLanding() {
         onChange={(e) => setInput(e.target.value)}
         onKeyDown={handleKeyDown}
         placeholder="Message PD AI..."
-        className="max-h-40 w-full resize-none bg-transparent px-2 pt-1 pb-2 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none sm:text-[15px]"
+        className="max-h-40 w-full resize-none bg-transparent px-2 pt-1 pb-2 text-base text-zinc-100 placeholder-zinc-500 focus:outline-none sm:text-[15px]"
       />
       <div className="flex items-center justify-between pt-1">
         <div className="flex items-center gap-2">
@@ -233,7 +232,7 @@ export function GuestLanding() {
             onClick={handleLockedPdfClick}
             title="Sign in to upload & chat with PDFs"
             aria-label="Upload PDF (requires login)"
-            className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-zinc-300 transition hover:border-cyan-500/40 hover:bg-cyan-500/10 hover:text-cyan-200 cursor-pointer"
+            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-zinc-300 transition hover:border-cyan-500/40 hover:bg-cyan-500/10 hover:text-cyan-200 cursor-pointer"
           >
             <Paperclip className="h-3.5 w-3.5" />
             <span>Attach PDF</span>
@@ -245,7 +244,7 @@ export function GuestLanding() {
           type="submit"
           disabled={!input.trim() || isLoading}
           aria-label="Send message"
-          className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-zinc-950 transition hover:bg-cyan-300 disabled:cursor-not-allowed disabled:bg-zinc-700 disabled:text-zinc-400 cursor-pointer"
+          className="flex h-10 w-10 sm:h-9 sm:w-9 items-center justify-center rounded-full bg-white text-zinc-950 transition hover:bg-cyan-300 disabled:cursor-not-allowed disabled:bg-zinc-700 disabled:text-zinc-400 cursor-pointer active:scale-95"
         >
           <ArrowUp className="h-4 w-4 stroke-[2.5]" />
         </button>
@@ -292,12 +291,12 @@ export function GuestLanding() {
       <div className="pointer-events-none absolute -bottom-40 right-0 h-[420px] w-[420px] rounded-full bg-purple-600/[0.08] blur-[150px]" />
 
       {/* Fixed Top Navigation Bar */}
-      <header className="relative z-30 flex h-14 shrink-0 items-center justify-between border-b border-white/[0.06] bg-[#07080d]/90 px-4 backdrop-blur-xl sm:px-6">
-        <div className="flex items-center gap-3">
+      <header className="relative z-30 flex h-14 shrink-0 items-center justify-between border-b border-white/[0.06] bg-[#07080d]/90 px-3 pt-[env(safe-area-inset-top)] backdrop-blur-xl sm:px-6">
+        <div className="flex items-center gap-2 min-w-0">
           <button
             type="button"
             onClick={handleResetView}
-            className="flex items-center gap-2.5 text-left cursor-pointer"
+            className="flex items-center gap-2 text-left cursor-pointer shrink-0"
           >
             <div className="flex h-8 w-8 items-center justify-center rounded-xl border border-cyan-500/30 bg-[#0d1326] p-1">
               <Image
@@ -309,32 +308,34 @@ export function GuestLanding() {
                 priority
               />
             </div>
-            <span className="text-base font-semibold tracking-tight text-white">
+            <span className="text-sm sm:text-base font-semibold tracking-tight text-white">
               PD <span className="text-cyan-400">AI</span>
             </span>
           </button>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           {hasMessages && !isLimitReached && (
             <button
               type="button"
               onClick={handleResetView}
-              className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-white/10 px-3 py-1.5 text-xs font-medium text-zinc-300 transition hover:bg-white/[0.06] cursor-pointer"
+              aria-label="New chat"
+              title="New chat"
+              className="inline-flex h-9 w-9 sm:h-auto sm:w-auto items-center justify-center gap-1.5 rounded-full border border-white/10 sm:px-3 sm:py-1.5 text-xs font-medium text-zinc-300 transition hover:bg-white/[0.06] cursor-pointer"
             >
-              <RotateCcw className="h-3 w-3" />
-              New chat
+              <RotateCcw className="h-3.5 w-3.5 sm:h-3 sm:w-3" />
+              <span className="hidden sm:inline">New chat</span>
             </button>
           )}
           <Link
             href="/login"
-            className="rounded-full border border-white/15 bg-transparent px-4 py-1.5 text-xs font-semibold text-zinc-100 transition hover:bg-white/[0.08]"
+            className="rounded-full border border-white/15 bg-transparent px-3 py-1.5 sm:px-4 text-xs font-semibold text-zinc-100 transition hover:bg-white/[0.08]"
           >
             Sign In
           </Link>
           <Link
             href="/register"
-            className="rounded-full bg-white px-4 py-1.5 text-xs font-semibold text-zinc-950 transition hover:bg-cyan-300"
+            className="rounded-full bg-white px-3 py-1.5 sm:px-4 text-xs font-semibold text-zinc-950 transition hover:bg-cyan-300"
           >
             Get Started
           </Link>
@@ -347,10 +348,6 @@ export function GuestLanding() {
         <main className="relative z-10 flex flex-1 flex-col items-center justify-center overflow-y-auto px-4 py-8">
           <div className="w-full max-w-2xl space-y-6">
             <div className="space-y-2.5 text-center">
-              <div className="inline-flex items-center gap-1.5 rounded-full border border-cyan-500/25 bg-cyan-500/10 px-3 py-1 text-[11px] font-medium text-cyan-300">
-                <Sparkles className="h-3 w-3" />
-                Mistral + Gemini • pgvector PDF RAG
-              </div>
               <h1 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">
                 Ask anything. Analyze any PDF.
               </h1>
@@ -367,21 +364,24 @@ export function GuestLanding() {
 
             {isLimitReached ? renderLimitBanner() : renderInputBox()}
 
-            {/* Compact Starter Suggestion Pills */}
+            {/* Compact Starter Suggestion Pills: 2-column app grid on mobile, centered pills on desktop */}
             {!isLimitReached && (
-              <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
-                {STARTER_PROMPTS.map((item) => {
+              <div className="grid grid-cols-2 gap-2 pt-1 sm:flex sm:flex-wrap sm:items-center sm:justify-center">
+                {STARTER_PROMPTS.map((item, idx) => {
                   const Icon = item.icon;
+                  const isLastOdd = idx === STARTER_PROMPTS.length - 1 && STARTER_PROMPTS.length % 2 === 1;
                   return (
                     <button
                       key={item.label}
                       type="button"
                       disabled={isLoading}
                       onClick={() => submitPrompt(item.prompt)}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-[#0e121f]/80 px-3.5 py-2 text-xs font-medium text-zinc-300 transition hover:border-cyan-500/40 hover:bg-[#141a2e] hover:text-white disabled:opacity-50 cursor-pointer"
+                      className={`inline-flex min-h-[42px] items-center justify-center sm:justify-start gap-2 rounded-2xl sm:rounded-full border border-white/10 bg-[#0e121f]/85 px-3 py-2 text-xs font-medium text-zinc-300 transition hover:border-cyan-500/40 hover:bg-[#141a2e] hover:text-white active:scale-[0.98] disabled:opacity-50 cursor-pointer ${
+                        isLastOdd ? "col-span-2 sm:col-span-1" : ""
+                      }`}
                     >
-                      <Icon className="h-3.5 w-3.5 text-cyan-400" />
-                      {item.label}
+                      <Icon className="h-3.5 w-3.5 text-cyan-400 shrink-0" />
+                      <span className="truncate">{item.label}</span>
                     </button>
                   );
                 })}
@@ -404,7 +404,7 @@ export function GuestLanding() {
             </div>
           </div>
 
-          <div className="shrink-0 border-t border-white/[0.06] bg-[#07080d]/95 px-4 py-4 backdrop-blur-xl">
+          <div className="shrink-0 border-t border-white/[0.06] bg-[#07080d]/95 px-3 sm:px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-xl">
             <div className="mx-auto max-w-3xl space-y-3">
               {errorMessage && (
                 <div className="rounded-xl border border-red-900/50 bg-red-950/40 px-3.5 py-2.5 text-xs text-red-200">

@@ -30,6 +30,19 @@ body {
   background: #07080d;
   color: #ececec;
   font-family: Arial, Helvetica, sans-serif;
+  overflow-wrap: break-word;
+}
+
+:where(a, code) {
+  overflow-wrap: anywhere;
+}
+
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+p, li {
+  text-wrap: pretty;
 }
 
 /* Custom sleek cyber-neon scrollbar for scrollable subcontainers */

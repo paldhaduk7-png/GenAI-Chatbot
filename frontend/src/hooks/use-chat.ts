@@ -53,8 +53,14 @@ export function useChat() {
   // User-facing error message (sanitized)
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
-  // Sidebar open/closed state (true by default for desktop)
+  // Sidebar open/closed state (open by default on desktop, closed on mobile)
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
+
+  useEffect(() => {
+    if (typeof window !== "undefined" && window.innerWidth < 768) {
+      setIsSidebarOpen(false);
+    }
+  }, []);
 
   // Toggle sidebar between open and full page view
   const toggleSidebar = useCallback(() => {

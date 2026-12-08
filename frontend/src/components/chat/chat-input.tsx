@@ -113,8 +113,8 @@ export function ChatInput({
     <div
       className={`w-full shrink-0 transition-all duration-300 z-10 ${
         isCentered
-          ? "max-w-2xl mx-auto px-4"
-          : "max-w-3xl mx-auto px-4 pb-4 pt-2 pb-[max(1rem,env(safe-area-inset-bottom))] bg-gradient-to-t from-[#07080d] via-[#07080d]/80 to-transparent"
+          ? "max-w-2xl mx-auto px-3 sm:px-4"
+          : "max-w-3xl mx-auto px-3 sm:px-4 pt-2 pb-[max(0.75rem,env(safe-area-inset-bottom))] bg-gradient-to-t from-[#07080d] via-[#07080d]/85 to-transparent"
       }`}
     >
       {/* 1. Upload in progress indicator */}
@@ -168,7 +168,7 @@ export function ChatInput({
           e.preventDefault();
           if (hasContent && !isLoading) onSubmit();
         }}
-        className="relative flex items-center gap-2 rounded-full border border-white/10 bg-[#10131d]/85 backdrop-blur-2xl px-3 py-2 shadow-[0_10px_35px_rgba(0,0,0,0.6),0_0_20px_rgba(0,210,255,0.06)] transition-all duration-200 hover:border-cyan-500/30 focus-within:border-cyan-400/60 focus-within:shadow-[0_10px_40px_rgba(0,0,0,0.6),0_0_25px_rgba(0,210,255,0.18)]"
+        className="relative flex items-end gap-1.5 sm:gap-2 rounded-3xl border border-white/10 bg-[#10131d]/90 backdrop-blur-2xl px-2.5 sm:px-3 py-2 shadow-[0_10px_35px_rgba(0,0,0,0.6),0_0_20px_rgba(0,210,255,0.06)] transition-all duration-200 hover:border-cyan-500/30 focus-within:border-cyan-400/60 focus-within:shadow-[0_10px_40px_rgba(0,0,0,0.6),0_0_25px_rgba(0,210,255,0.18)]"
       >
         {/* Hidden File Input for Direct PDF Upload */}
         <input
@@ -186,7 +186,7 @@ export function ChatInput({
             onClick={() => setIsMenuOpen((prev) => !prev)}
             aria-expanded={isMenuOpen}
             aria-haspopup="true"
-            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition cursor-pointer ${
+            className={`flex h-10 w-10 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-full transition cursor-pointer ${
               isMenuOpen
                 ? "bg-cyan-500/20 text-cyan-300 ring-2 ring-cyan-400/50"
                 : "text-zinc-300 hover:bg-white/10 hover:text-white"
@@ -203,7 +203,7 @@ export function ChatInput({
 
           {/* '+' Popover Dropdown Menu */}
           {isMenuOpen && (
-            <div className="absolute bottom-full left-0 mb-3 z-50 flex w-60 flex-col rounded-xl border border-white/10 bg-[#0e121e]/95 backdrop-blur-2xl p-1.5 shadow-[0_15px_40px_rgba(0,0,0,0.8),0_0_25px_rgba(0,210,255,0.1)] animate-in fade-in slide-in-from-bottom-2 duration-150">
+            <div className="absolute bottom-full left-0 mb-3 z-50 flex w-[min(16rem,calc(100vw-2rem))] flex-col rounded-xl border border-white/10 bg-[#0e121e]/95 backdrop-blur-2xl p-1.5 shadow-[0_15px_40px_rgba(0,0,0,0.8),0_0_25px_rgba(0,210,255,0.1)] animate-in fade-in slide-in-from-bottom-2 duration-150">
               {/* Option 1: Upload PDF */}
               <button
                 type="button"
@@ -267,7 +267,7 @@ export function ChatInput({
               ? `Ask about ${selectedDocument.filename}...`
               : "Ask anything"
           }
-          className="max-h-36 min-h-[28px] flex-1 resize-none bg-transparent py-1 text-sm text-white placeholder-zinc-400 outline-none focus:outline-none"
+          className="max-h-36 min-h-[36px] flex-1 resize-none bg-transparent py-1.5 text-base sm:text-sm text-white placeholder-zinc-400 outline-none focus:outline-none"
         />
 
         {/* Right Tools: Send button */}
@@ -275,7 +275,7 @@ export function ChatInput({
           <button
             type="submit"
             disabled={!hasContent || isLoading}
-            className={`flex h-8 w-8 items-center justify-center rounded-full transition active:scale-95 ${
+            className={`flex h-10 w-10 sm:h-8 sm:w-8 items-center justify-center rounded-full transition active:scale-95 ${
               hasContent
                 ? "bg-gradient-to-r from-cyan-400 to-purple-500 text-black hover:opacity-90 shadow-[0_0_14px_rgba(0,210,255,0.4)] cursor-pointer"
                 : "bg-white/10 text-zinc-500 cursor-not-allowed"

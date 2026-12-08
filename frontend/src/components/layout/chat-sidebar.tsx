@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   X,
   Plus,
@@ -80,6 +80,18 @@ export function ChatSidebar({
   const { user, logout } = useAuth();
   const [showLogoutDialog, setShowLogoutDialog] = useState(false);
   const [isLoggingOut, setIsLoggingOut] = useState(false);
+
+  // Close mobile drawer on Escape key
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && typeof window !== "undefined" && window.innerWidth < 768) {
+        onClose();
+      }
+    };
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [isOpen, onClose]);
 
   const getInitials = (name?: string | null, email?: string): string => {
     if (name && name.trim()) {
@@ -188,7 +200,7 @@ export function ChatSidebar({
       <div
         key={conv.id}
         onClick={() => !isEditing && onSelectConversation(conv.id)}
-        className={`group relative flex items-center justify-between rounded-lg px-2.5 py-1.5 text-xs transition cursor-pointer ${
+        className={`group relative flex items-center justify-between rounded-xl px-2.5 py-2 md:py-1.5 min-h-[40px] md:min-h-0 text-xs transition cursor-pointer ${
           isActive
             ? "bg-gradient-to-r from-cyan-500/20 via-purple-500/10 to-transparent border-l-2 border-cyan-400 text-white font-medium shadow-[0_0_12px_rgba(0,210,255,0.08)]"
             : "text-zinc-300 hover:bg-white/5 hover:text-white"
@@ -247,17 +259,18 @@ export function ChatSidebar({
               <span className="truncate leading-tight">{conv.title}</span>
             </div>
 
-            {/* Hover Actions */}
+            {/* Action Buttons: Always accessible on touch/mobile, hover-revealed on desktop */}
             <div
               className={`flex items-center gap-0.5 shrink-0 ${
-                isActive ? "opacity-100" : "opacity-0 group-hover:opacity-100"
+                isActive ? "opacity-100" : "opacity-100 md:opacity-0 md:group-hover:opacity-100"
               } transition-opacity duration-150`}
             >
               {/* Pin / Unpin Button */}
               <button
                 onClick={(e) => handleTogglePin(e, conv.id)}
-                className="rounded p-1 text-zinc-400 hover:text-amber-400 hover:bg-zinc-800"
+                className="rounded-lg p-1.5 md:p-1 text-zinc-400 hover:text-amber-400 hover:bg-zinc-800"
                 title={isPinnedSection ? "Unpin chat" : "Pin chat (max 7)"}
+                aria-label={isPinnedSection ? "Unpin chat" : "Pin chat"}
               >
                 {isPinnedSection ? (
                   <PinOff className="h-3.5 w-3.5" />
@@ -269,8 +282,9 @@ export function ChatSidebar({
               {/* Rename Button */}
               <button
                 onClick={(e) => startRenaming(e, conv)}
-                className="rounded p-1 text-zinc-400 hover:text-white hover:bg-zinc-800"
+                className="rounded-lg p-1.5 md:p-1 text-zinc-400 hover:text-white hover:bg-zinc-800"
                 title="Rename chat"
+                aria-label="Rename chat"
               >
                 <Pencil className="h-3.5 w-3.5" />
               </button>
@@ -278,8 +292,9 @@ export function ChatSidebar({
               {/* Delete Button */}
               <button
                 onClick={(e) => handleDelete(e, conv.id)}
-                className="rounded p-1 text-zinc-400 hover:text-red-400 hover:bg-zinc-800"
+                className="rounded-lg p-1.5 md:p-1 text-zinc-400 hover:text-red-400 hover:bg-zinc-800"
                 title="Delete chat"
+                aria-label="Delete chat"
               >
                 <Trash2 className="h-3.5 w-3.5" />
               </button>
@@ -303,9 +318,10 @@ export function ChatSidebar({
 
       {/* Sidebar Drawer */}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex flex-col justify-between bg-[#090b12]/95 backdrop-blur-2xl text-[#ececec] transition-all duration-300 ease-in-out md:static shrink-0 h-full min-h-0 select-none ${
+        aria-label="Chat navigation"
+        className={`fixed inset-y-0 left-0 z-50 flex flex-col justify-between bg-[#090b12]/95 backdrop-blur-2xl text-[#ececec] transition-all duration-300 ease-in-out md:static shrink-0 h-[100dvh] md:h-full min-h-0 select-none ${
           isOpen
-            ? "w-64 p-3 border-r border-white/[0.06] translate-x-0 opacity-100"
+            ? "w-[min(18.5rem,82dvw)] md:w-64 p-3 pt-[max(0.75rem,env(safe-area-inset-top))] pb-[max(0.75rem,env(safe-area-inset-bottom))] border-r border-white/[0.06] translate-x-0 opacity-100"
             : "w-0 p-0 border-r-0 -translate-x-full md:translate-x-0 md:w-0 opacity-0 overflow-hidden pointer-events-none"
         }`}
       >
@@ -392,8 +408,13 @@ export function ChatSidebar({
           {/* Documents / Knowledge Base Button */}
           {onOpenDocumentModal && (
             <button
-              onClick={onOpenDocumentModal}
-              className="flex w-full shrink-0 items-center justify-between rounded-lg bg-white/[0.03] border border-white/10 hover:border-cyan-500/30 hover:bg-white/[0.06] px-3 py-2 text-xs font-medium text-zinc-300 hover:text-white transition group cursor-pointer"
+              onClick={() => {
+                if (typeof window !== "undefined" && window.innerWidth < 768) {
+                  onClose();
+                }
+                onOpenDocumentModal();
+              }}
+              className="flex w-full shrink-0 items-center justify-between rounded-lg bg-white/[0.03] border border-white/10 hover:border-cyan-500/30 hover:bg-white/[0.06] px-3 py-2.5 md:py-2 text-xs font-medium text-zinc-300 hover:text-white transition group cursor-pointer"
               title="Manage and select PDF documents"
             >
               <div className="flex items-center gap-2">
