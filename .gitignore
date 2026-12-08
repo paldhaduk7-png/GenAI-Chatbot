@@ -66,3 +66,15 @@ temp/
 # Operating System Files
 .DS_Store
 Thumbs.db
+
+# GSD & Agent Tooling
+.agent/
+.agents/
+.gemini/
+.gsd/
+GSD-STYLE.md
+PROJECT_RULES.md
+VERSION
+adapters/
+model_capabilities.yaml
+scripts/
