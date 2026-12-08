@@ -1,27 +1,19 @@
 "use client";
 
-import React, { useEffect } from "react";
-import { useRouter } from "next/navigation";
+import React from "react";
 import { Loader2 } from "lucide-react";
 import { useAuth } from "@/hooks/use-auth";
 import { ChatContainer } from "@/components/chat/chat-container";
+import { GuestLanding } from "@/components/landing/guest-landing";
 
 /**
- * Main Chat Application Page
- * Protected Dashboard Route:
+ * Main Application Entry Page:
  * - Shows cyber-styled loading state during initial session hydration.
- * - Redirects unauthenticated visitors safely to /login.
- * - Renders ChatContainer once the user is confirmed authenticated.
+ * - Renders the interactive GuestLanding page (up to 3 free chats) when unauthenticated.
+ * - Renders the full authenticated ChatContainer once logged in.
  */
 export default function Page() {
-  const router = useRouter();
   const { isAuthenticated, isLoading } = useAuth();
-
-  useEffect(() => {
-    if (!isLoading && !isAuthenticated) {
-      router.replace("/login");
-    }
-  }, [isLoading, isAuthenticated, router]);
 
   // Prevent UI flicker during initial auth hydration
   if (isLoading) {
@@ -37,9 +29,8 @@ export default function Page() {
     );
   }
 
-  // Prevent rendering dashboard while redirect is pending
   if (!isAuthenticated) {
-    return null;
+    return <GuestLanding />;
   }
 
   return <ChatContainer />;
