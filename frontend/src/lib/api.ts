@@ -253,6 +253,18 @@ export async function sendChatMessage(
 }
 
 /**
+ * Sends a preview guest message to POST /api/chat/guest (max 3 messages without login).
+ */
+export async function sendGuestChatMessage(
+  messages: ApiChatMessage[]
+): Promise<ChatApiResponse> {
+  const response = await apiClient.post<ChatApiResponse>("/api/chat/guest", {
+    messages,
+  });
+  return response.data;
+}
+
+/**
  * Fetches all saved conversations belonging to the authenticated user.
  * Always validates and returns an array to prevent non-iterable runtime errors.
  */
