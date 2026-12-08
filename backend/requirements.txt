@@ -14,7 +14,6 @@ email-validator>=2.0.0
 pgvector
 pypdf
 langchain-text-splitters
-sentence-transformers
 python-multipart
 cloudinary
 langchain-community

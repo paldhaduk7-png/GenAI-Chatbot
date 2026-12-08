@@ -4,9 +4,9 @@ Performs semantic similarity search over document_chunks using pgvector cosine d
 Enforces strict user ownership, query dimension validation, and top-k filtering.
 """
 import logging
+import math
 from typing import List, Optional
 
-import numpy as np
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -147,22 +147,18 @@ def search_similar_chunks(
         if not rows:
             return []
 
-        query_vec = np.array(query_embedding, dtype=np.float32)
-        query_norm = np.linalg.norm(query_vec)
-        if query_norm == 0:
-            query_norm = 1.0
+        query_norm = math.sqrt(sum(x * x for x in query_embedding)) or 1.0
 
         scored_chunks = []
         for row in rows:
             if row.embedding is None:
                 continue
-            chunk_vec = np.array(row.embedding, dtype=np.float32)
-            chunk_norm = np.linalg.norm(chunk_vec)
-            if chunk_norm == 0:
-                chunk_norm = 1.0
+            chunk_vec = row.embedding
+            chunk_norm = math.sqrt(sum(x * x for x in chunk_vec)) or 1.0
 
             # Cosine similarity: (u . v) / (||u|| * ||v||)
-            sim = float(np.dot(query_vec, chunk_vec) / (query_norm * chunk_norm))
+            dot_product = sum(a * b for a, b in zip(query_embedding, chunk_vec))
+            sim = float(dot_product / (query_norm * chunk_norm))
             dist = float(1.0 - sim)
             scored_chunks.append((row, dist, sim))
 
