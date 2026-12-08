@@ -8,7 +8,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from app.config import settings
-from app.core.deps import get_current_user, get_rate_limit_key, limiter
+from app.core.deps import get_client_ip, get_current_user, get_rate_limit_key, limiter
 from app.core.retry import run_db_read_with_retry
 from app.db.models import Conversation, Document, Message as DbMessage, User
 from app.db.session import get_db
@@ -200,4 +200,53 @@ def chat_endpoint(
         provider=provider_name,
         sources=sources,
         has_sufficient_context=has_sufficient_context,
+    )
+
+
+MAX_GUEST_USER_MESSAGES = 3
+
+
+@router.post("/chat/guest", response_model=ChatResponse)
+@limiter.limit("12/hour", key_func=get_client_ip)
+def guest_chat_endpoint(
+    request: Request,
+    payload: ChatRequest,
+) -> ChatResponse:
+    """
+    POST /api/chat/guest
+    Unauthenticated preview chat endpoint capped at 3 user messages per guest session
+    and IP-rate-limited. Does not persist conversations or allow RAG document access.
+    """
+    if payload.use_rag or payload.document_id:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Please sign in to upload and analyze PDF documents.",
+        )
+
+    user_messages = [m for m in payload.messages if m.role == "user"]
+    if not user_messages:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Chat request must contain at least one user message.",
+        )
+
+    if len(user_messages) > MAX_GUEST_USER_MESSAGES:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Free guest limit reached (3 messages). Please sign in to continue chatting.",
+        )
+
+    # Keep bounded context window for guest preview
+    llm_context: List[Message] = [
+        Message(role=m.role, content=m.content) for m in payload.messages[-6:]
+    ]
+    llm_response = generate_chat_response(llm_context)
+
+    return ChatResponse(
+        conversation_id=None,
+        role="assistant",
+        content=llm_response.content,
+        provider=llm_response.provider,
+        sources=[],
+        has_sufficient_context=None,
     )
